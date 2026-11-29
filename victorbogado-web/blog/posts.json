@@ -1,5 +1,13 @@
 [
   {
+    "slug": "conversiones-avanzadas-google-ads",
+    "titulo": "Conversiones avanzadas de Google Ads: cómo configurarlas con GTM",
+    "descripcion": "Guía práctica para configurar conversiones avanzadas de Google Ads con Google Tag Manager, enviar datos propios y validar la implementación.",
+    "categoria": "Google Ads",
+    "fecha": "2026-11-29",
+    "minutos": 6
+  },
+  {
     "slug": "conversiones-mejoradas-google-ads",
     "titulo": "Conversiones mejoradas de Google Ads: qué son y cómo funcionan",
     "descripcion": "Descubrí cómo las conversiones mejoradas de Google Ads ayudan a medir compras y leads con datos propios, cómo se implementan y cómo validar su funcionamiento.",
