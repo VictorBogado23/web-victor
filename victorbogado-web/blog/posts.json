@@ -1,5 +1,13 @@
 [
   {
+    "slug": "conversiones-mejoradas-google-ads",
+    "titulo": "Conversiones mejoradas de Google Ads: qué son y cómo funcionan",
+    "descripcion": "Descubrí cómo las conversiones mejoradas de Google Ads ayudan a medir compras y leads con datos propios, cómo se implementan y cómo validar su funcionamiento.",
+    "categoria": "Google Ads",
+    "fecha": "2026-11-29",
+    "minutos": 6
+  },
+  {
     "slug": "auditoria-google-tag-manager",
     "titulo": "Auditoría de Google Tag Manager: qué revisar y cómo detectar errores",
     "descripcion": "Aprendé qué revisar en una auditoría de Google Tag Manager: etiquetas, eventos, conversiones duplicadas, datos enriquecidos y consentimiento.",
