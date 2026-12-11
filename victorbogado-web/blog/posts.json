@@ -1,5 +1,13 @@
 [
  {
+  "slug": "analytics-2026-12-11",
+  "titulo": "Novedades de Analytics y GTM: IA en GA4 y geo en GTM",
+  "descripcion": "GA4 ya mide el tráfico de AI Overviews y AI Mode, GTM suma variables geográficas en contenedores web y Stape actualiza su guía de consent mode.",
+  "categoria": "Analytics y GTM",
+  "fecha": "2026-12-11",
+  "minutos": 4
+ },
+ {
   "slug": "google-ads-ip-analytics-eee-2027",
   "titulo": "Google Ads usará las IP de Analytics en la UE desde febrero de 2027",
   "descripcion": "Desde el 1 de febrero de 2027, Google Ads usará las IP que recopila Analytics en el EEE, Reino Unido y Suiza para medir y personalizar anuncios. Qué revisar.",
