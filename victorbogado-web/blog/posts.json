@@ -1,5 +1,13 @@
 [
  {
+  "slug": "google-ads-2026-12-16",
+  "titulo": "Novedades de Google Ads: AI Max más auditable y guía de Smart Bidding",
+  "descripcion": "AI Max suma filtros y desglose por feature de IA en Search Insights, Google publica una guía de Smart Bidding y PMax deja atrás el viejo período de aprendizaje.",
+  "categoria": "Google Ads",
+  "fecha": "2026-12-16",
+  "minutos": 5
+ },
+ {
   "slug": "analytics-2026-12-11",
   "titulo": "Novedades de Analytics y GTM: IA en GA4 y geo en GTM",
   "descripcion": "GA4 ya mide el tráfico de AI Overviews y AI Mode, GTM suma variables geográficas en contenedores web y Stape actualiza su guía de consent mode.",
