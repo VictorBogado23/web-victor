@@ -192,11 +192,11 @@
 
 <h2>🛠️ Casos de uso</h2>
 <h3>Stape y un webhook del backend como respaldo</h3>
-<p><strong>El problema:</strong> si la página de gracias no carga, el usuario cierra antes o el pago se confirma después, el navegador nunca dispara el <code>purchase</code> y la venta se pierde.</p>
+<p><strong>El problema:</strong> si el evento de compra no llega a dispararse en el navegador (el usuario cierra la pestaña, un bloqueador frena el envío o el pago se confirma después en la pasarela), la venta se pierde.</p>
 <p><strong>La solución:</strong> la compra sale por el navegador (navegador → sGTM → GA4) y también por un webhook de Shopify, WooCommerce, MercadoPago o GHL hacia el sGTM o por Measurement Protocol. Los dos llevan el mismo <code>transaction_id</code> y el <code>client_id</code> guardado en el pedido. El webhook recupera las compras que el navegador perdió, sin duplicar las que sí registró.</p>
 
 <h3>Compras que el tag no ve</h3>
-<p><strong>El problema:</strong> bloqueadores, rechazo de cookies o una página de gracias que no carga hacen que GA4 registre menos ventas que el ecommerce o la plataforma de pagos.</p>
+<p><strong>El problema:</strong> bloqueadores, rechazo de cookies o pagos que se confirman en la pasarela (MercadoPago, Stripe) sin que el usuario vuelva al sitio hacen que GA4 registre menos ventas que el ecommerce o la plataforma de pagos.</p>
 <p><strong>La solución:</strong> subir las compras desde el backend, la base de datos o una planilla con el mismo ID. Se recuperan las ventas perdidas sin duplicar las que el tag sí vio.</p>
 
 <h3>Pagos confirmados por webhook</h3>
@@ -207,8 +207,8 @@
 <p><strong>El problema:</strong> el lead llega por la web, pero la venta se cierra por WhatsApp, por teléfono o con un vendedor.</p>
 <p><strong>La solución:</strong> importar los eventos desde HubSpot, Salesforce, Zoho o GHL con el ID de venta y el <code>client_id</code>, el GCLID o el <code>user_id</code>. La venta offline aparece en GA4; si nunca pasó por la web, va al canal <code>(unassigned imported)</code>.</p>
 
-<h3>Pedidos repetidos por recarga o doble clic</h3>
-<p><strong>El problema:</strong> la página de gracias dispara el <code>purchase</code> varias veces.</p>
+<h3>Eventos de compra que se disparan más de una vez</h3>
+<p><strong>El problema:</strong> el evento <code>purchase</code> se dispara varias veces para el mismo pedido: un doble clic, un push repetido al dataLayer o una pasarela que reenvía la notificación del mismo pago por webhook.</p>
 <p><strong>La solución:</strong> un ID único por pedido en el tag web. Se cuenta una sola compra, como ya pasaba antes del 11/12.</p>
 
 <h3>Reembolsos parciales</h3>
@@ -242,7 +242,7 @@
 <p>Conviene hacerlas en una propiedad de prueba, con IDs que empiecen con <code>TEST-DEDUP-</code> para filtrarlos después y un valor fijo fácil de reconocer. Los envíos server-side tienen que tener timestamp de hoy o de los 2 días anteriores.</p>
 
 <h3>1. Duplicado dentro de la web</h3>
-<p>Hacé una compra de prueba con <code>TEST-DEDUP-001</code> y valor 1000, y recargá la página de gracias.</p>
+<p>Hacé una compra de prueba con <code>TEST-DEDUP-001</code> y valor 1000. Después volvé a disparar el evento <code>purchase</code> con el mismo ID, por ejemplo repitiendo el push al dataLayer desde la consola del navegador.</p>
 <p><strong>Lo esperable:</strong> el evento <code>purchase</code> se cuenta 2 veces, pero queda 1 transacción con 1000 de ingresos.</p>
 
 <h3>2. Web + servidor con el mismo ID</h3>
