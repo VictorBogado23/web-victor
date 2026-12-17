@@ -209,7 +209,7 @@
 
 <h3>Eventos de compra que se disparan más de una vez</h3>
 <p><strong>El problema:</strong> el evento <code>purchase</code> se dispara varias veces para el mismo pedido: un doble clic, un push repetido al dataLayer o una pasarela que reenvía la notificación del mismo pago por webhook.</p>
-<p><strong>La solución:</strong> un ID único por pedido en el tag web. Se cuenta una sola compra, como ya pasaba antes del 11/12.</p>
+<p><strong>La solución:</strong> un ID único por pedido en cada envío, ya sea desde el tag web o desde el webhook. Se cuenta una sola compra: entre disparos del tag web esto ya pasaba antes del 11/12, y desde el cambio también se cruzan los envíos que llegan por el servidor.</p>
 
 <h3>Reembolsos parciales</h3>
 <p><strong>El problema:</strong> varios reembolsos del mismo pedido se pierden o se pisan.</p>
