@@ -119,20 +119,31 @@
       <p class="eyebrow">Analytics y GTM · Novedades semanales</p>
       <h1>GA4 deduplica compras por transaction_id entre fuentes: qué revisar</h1>
       <p class="lead">Desde el 11/12/2026 GA4 cuenta una sola vez la compra que llega por el tag web y por el servidor o una importación. Reglas, casos de uso y checklist.</p>
-      <p class="post-meta"><time datetime="2026-12-17">17 de diciembre de 2026</time><span aria-hidden="true">·</span><span>9 min de lectura</span><span aria-hidden="true">·</span><span>Por Victor Bogado</span></p>
+      <p class="post-meta"><time datetime="2026-12-17">17 de diciembre de 2026</time><span aria-hidden="true">·</span><span>10 min de lectura</span><span aria-hidden="true">·</span><span>Por Victor Bogado</span></p>
     </div>
   </div>
 </header>
 <section class="alt"><div class="wrap"><article class="prose post-body">
-<p>Desde el 11 de diciembre de 2026, una compra que llega a GA4 por dos vías distintas con el mismo <code>transaction_id</code> se cuenta una sola vez. Hasta ahora, GA4 solo deduplicaba las compras repetidas dentro del mismo flujo web. Con el cambio, también cruza las compras del tag web o del SDK con las que entran por importación de eventos, Measurement Protocol o la API Data Manager.</p>
-<p>Es una de las novedades más útiles del año para quienes trabajamos con server-side: abre la puerta a mandar la compra por el navegador y por el servidor a la vez sin inflar los números. Pero también puede bajar la cantidad de compras en cuentas donde el ID no está bien armado. Te cuento las reglas, los casos de uso y el checklist que estoy aplicando con cada cliente.</p>
+<p>Desde el 11 de diciembre de 2026, una compra que llega a GA4 por dos vías distintas con el mismo <code>transaction_id</code> se cuenta una sola vez.</p>
+<p>Hasta ahora, GA4 solo deduplicaba las compras repetidas dentro del mismo flujo web. Con el cambio, también cruza las compras del tag web con las que entran por importación de eventos, Measurement Protocol o la API Data Manager.</p>
+
+<div class="callout">
+<p><strong>En 30 segundos</strong></p>
+<ul>
+<li>Podés mandar la compra por el navegador y por el servidor a la vez sin inflar los números.</li>
+<li>Las ventas que el tag no ve (bloqueadores, cookies rechazadas, cierres por WhatsApp) pueden sumarse a GA4.</li>
+<li>Todo depende de un <code>transaction_id</code> correcto: único, nunca vacío y con el mismo formato en todas las vías.</li>
+</ul>
+</div>
+
+<p>Es una de las novedades más útiles del año para quienes trabajamos con server-side. Pero también puede bajar la cantidad de compras en cuentas donde el ID no está bien armado. Te cuento las reglas, los casos de uso y el checklist que estoy aplicando con cada cliente.</p>
 
 <h2>🧱 La base: cómo funciona el transaction_id</h2>
 <p>Estas reglas vienen del artículo de ayuda <a href="https://support.google.com/analytics/answer/12313109?hl=es-419">Minimiza los eventos clave duplicados con IDs de transacción</a>, y siguen vigentes:</p>
 <ul>
 <li>GA4 deduplica los eventos <code>purchase</code> que comparten <code>transaction_id</code>. El mismo ID no se debe usar para usuarios distintos.</li>
 <li>El ID va en cada evento de ecommerce: sirve para deduplicar y también para procesar bien los reembolsos.</li>
-<li>La deduplicación del tag funciona con flujos web, no con flujos de apps. En apps, el ID se envía por el SDK de Firebase.</li>
+<li>Solo aplica a sitios web (flujos web). En apps nativas GA4 no deduplica las compras, aunque conviene mandar igual el ID del pedido desde Firebase.</li>
 <li>Tiene que ser único por pedido y dinámico, por ejemplo el número de pedido. Si un tag repite el mismo ID en pedidos distintos, GA4 cuenta muchas menos compras de las reales.</li>
 <li>Puede llevar letras, números, guiones o espacios, pero nada que identifique al cliente (mail, DNI, teléfono).</li>
 <li><strong>Nunca vacío:</strong> con <code>transaction_id=""</code>, GA4 deduplica todas las compras que tengan el ID vacío como si fueran una sola.</li>
@@ -148,7 +159,7 @@
 
 <h2>🚨 Qué cambió el 11/12: deduplicación multifuente</h2>
 <p>Ahora GA4 cruza por <code>transaction_id</code> las compras del tag web con las que llegan por otras vías. Estas son las reglas, según el artículo de ayuda <a href="https://support.google.com/analytics/answer/16391665">About improving measurement for purchase events</a>:</p>
-<table>
+<div class="tbl"><table>
 <thead><tr><th>Regla</th><th>Detalle</th></tr></thead>
 <tbody>
 <tr><td>Cuál gana</td><td>Si dos eventos con el mismo nombre comparten ID, se queda el de timestamp más temprano.</td></tr>
@@ -160,11 +171,11 @@
 <tr><td>Estado</td><td>La nota de versión dice "disponible", pero el artículo de ayuda todavía lo marca como beta.</td></tr>
 <tr><td>API Data Manager</td><td>Por ahora solo para cuentas en lista de acceso. Según la guía de la API, los datos web enviados por esta vía pasan 14 días de prueba antes de usarse en la puja.</td></tr>
 </tbody>
-</table>
+</table></div>
 <div class="accion"><p><strong>Qué hacer:</strong> dejá una anotación en GA4 el 11/12/2026. Si en una cuenta se mandaba la misma compra por el tag y por el servidor, es probable que veas una baja en la cantidad de compras: no es que se vendió menos, es que GA4 dejó de contar doble.</p></div>
 
 <h2>📋 Requisitos</h2>
-<table>
+<div class="tbl"><table>
 <thead><tr><th>Requisito</th><th>Detalle</th></tr></thead>
 <tbody>
 <tr><td>Propiedad</td><td>Al menos un flujo web y al menos un evento clave.</td></tr>
@@ -175,22 +186,34 @@
 <tr><td>Permisos</td><td>Editor o superior en la propiedad.</td></tr>
 <tr><td>Límites de importación</td><td>1 GB por fuente y 120 cargas por propiedad por día.</td></tr>
 </tbody>
-</table>
-<p>Las fuentes de importación soportadas son BigQuery, Cloud Storage, MySQL, PostgreSQL, Redshift, S3, Google Sheets, HTTPS, Oracle, Snowflake, HubSpot, Salesforce y Zoho. Se configura en <strong>Administrar &gt; Recopilación y modificación de datos &gt; Importación de datos</strong>: creás una fuente de tipo Eventos &gt; Web y activás la opción de mejorar la medición de eventos de compra. El nombre del evento tiene que coincidir exactamente con el evento clave elegido; si no, la fila se saltea.</p>
+</table></div>
+<p>Las fuentes de importación soportadas son BigQuery, Cloud Storage, MySQL, PostgreSQL, Redshift, S3, Google Sheets, HTTPS, Oracle, Snowflake, HubSpot, Salesforce y Zoho.</p>
+<p>Se configura en <strong>Administrar &gt; Recopilación y modificación de datos &gt; Importación de datos</strong>: creás una fuente de tipo Eventos &gt; Web y activás la opción de mejorar la medición de eventos de compra. El nombre del evento tiene que coincidir exactamente con el evento clave elegido; si no, la fila se saltea.</p>
 
 <h2>🛠️ Casos de uso</h2>
 <h3>Stape y un webhook del backend como respaldo</h3>
-<p>Si la página de gracias no carga, el usuario cierra antes o el pago se confirma después, el navegador nunca dispara el <code>purchase</code> y la venta se pierde. Ahora la compra puede salir por el navegador (navegador → sGTM → GA4) y también por un webhook de Shopify, WooCommerce, MercadoPago o GHL hacia el sGTM o por Measurement Protocol. Si los dos llevan el mismo <code>transaction_id</code> y el <code>client_id</code> guardado en el pedido, el webhook recupera las compras que el navegador perdió sin duplicar las que sí registró.</p>
+<p><strong>El problema:</strong> si la página de gracias no carga, el usuario cierra antes o el pago se confirma después, el navegador nunca dispara el <code>purchase</code> y la venta se pierde.</p>
+<p><strong>La solución:</strong> la compra sale por el navegador (navegador → sGTM → GA4) y también por un webhook de Shopify, WooCommerce, MercadoPago o GHL hacia el sGTM o por Measurement Protocol. Los dos llevan el mismo <code>transaction_id</code> y el <code>client_id</code> guardado en el pedido. El webhook recupera las compras que el navegador perdió, sin duplicar las que sí registró.</p>
+
 <h3>Compras que el tag no ve</h3>
-<p>Bloqueadores, rechazo de cookies o una página de gracias que no carga hacen que GA4 registre menos ventas que el ecommerce o la plataforma de pagos. Subiendo las compras desde el backend, la base de datos o una planilla con el mismo ID, se recuperan las ventas perdidas sin duplicar las que el tag sí vio.</p>
+<p><strong>El problema:</strong> bloqueadores, rechazo de cookies o una página de gracias que no carga hacen que GA4 registre menos ventas que el ecommerce o la plataforma de pagos.</p>
+<p><strong>La solución:</strong> subir las compras desde el backend, la base de datos o una planilla con el mismo ID. Se recuperan las ventas perdidas sin duplicar las que el tag sí vio.</p>
+
 <h3>Pagos confirmados por webhook</h3>
-<p>Con MercadoPago, Stripe u otras pasarelas, el usuario a veces paga y no vuelve al sitio, o vuelve dos veces. Si el webhook manda el <code>purchase</code> por Measurement Protocol con el ID del pedido, la venta confirmada se cuenta una vez, vuelva o no el usuario.</p>
+<p><strong>El problema:</strong> con MercadoPago, Stripe u otras pasarelas, el usuario a veces paga y no vuelve al sitio, o vuelve dos veces.</p>
+<p><strong>La solución:</strong> el webhook manda el <code>purchase</code> por Measurement Protocol con el ID del pedido. La venta confirmada se cuenta una vez, vuelva o no el usuario.</p>
+
 <h3>Ventas cerradas en el CRM</h3>
-<p>El lead llega por la web, pero la venta se cierra por WhatsApp, por teléfono o con un vendedor. Importando los eventos desde HubSpot, Salesforce, Zoho o GHL con el ID de venta y el <code>client_id</code>, el GCLID o el <code>user_id</code>, la venta offline aparece en GA4. Si nunca pasó por la web, va al canal <code>(unassigned imported)</code>.</p>
+<p><strong>El problema:</strong> el lead llega por la web, pero la venta se cierra por WhatsApp, por teléfono o con un vendedor.</p>
+<p><strong>La solución:</strong> importar los eventos desde HubSpot, Salesforce, Zoho o GHL con el ID de venta y el <code>client_id</code>, el GCLID o el <code>user_id</code>. La venta offline aparece en GA4; si nunca pasó por la web, va al canal <code>(unassigned imported)</code>.</p>
+
 <h3>Pedidos repetidos por recarga o doble clic</h3>
-<p>Si la página de gracias dispara el <code>purchase</code> varias veces, un ID único por pedido en el tag web hace que se cuente una sola compra, como ya pasaba antes del 11/12.</p>
+<p><strong>El problema:</strong> la página de gracias dispara el <code>purchase</code> varias veces.</p>
+<p><strong>La solución:</strong> un ID único por pedido en el tag web. Se cuenta una sola compra, como ya pasaba antes del 11/12.</p>
+
 <h3>Reembolsos parciales</h3>
-<p>Si mandás cada reembolso como evento <code>refund</code> (ese nombre exacto) con el mismo ID, se registran todos los reembolsos parciales en lugar de perderse o pisarse.</p>
+<p><strong>El problema:</strong> varios reembolsos del mismo pedido se pierden o se pisan.</p>
+<p><strong>La solución:</strong> mandar cada reembolso como evento <code>refund</code> (ese nombre exacto) con el mismo ID. Se registran todos los reembolsos parciales.</p>
 
 <h2>✅ Beneficios y límites</h2>
 <ul>
@@ -200,29 +223,54 @@
 <li><strong>Mejor señal para Google Ads:</strong> con GCLID en las compras importadas, Ads recibe conversiones que antes se perdían.</li>
 <li><strong>Reportes más defendibles con clientes:</strong> menos diferencias entre GA4, el ecommerce y el CRM, y menos tiempo explicando por qué los números no coinciden.</li>
 </ul>
+<div class="callout">
 <p><strong>Límites a tener en cuenta:</strong> las ventas importadas que nunca pasaron por la web no se atribuyen a un canal online, sino a <code>(unassigned imported)</code>. Y la ventana de 2 días obliga a sincronizar seguido: un CRM que cierra ventas semanas después del clic no entra por esta vía.</p>
+</div>
 
 <h2>☑️ Checklist por cliente</h2>
-<ul>
-<li>El tag web y el servidor (sGTM/Stape, GHL, Measurement Protocol) mandan el mismo ID con el mismo formato exacto, sin prefijos ni espacios distintos.</li>
-<li>La variable de GTM del ID nunca devuelve vacío ni <code>undefined</code>. Si no hay ID, no se dispara el <code>purchase</code>.</li>
-<li>El ID no es estático ni se reutiliza (ID de carrito fijo, ID de producto, valor de prueba olvidado).</li>
-<li>Los envíos server-side llevan timestamp y llegan dentro de la ventana de 2 días.</li>
-<li>Cada envío server-side lleva al menos un identificador de usuario.</li>
-<li>Los reembolsos se envían con el nombre exacto <code>refund</code>.</li>
-<li>Hay una anotación en GA4 el 11/12/2026 para explicar una posible baja en la cantidad de compras.</li>
+<ul class="check">
+<li><span>El tag web y el servidor (sGTM/Stape, GHL, Measurement Protocol) mandan el mismo ID con el mismo formato exacto, sin prefijos ni espacios distintos.</span></li>
+<li><span>La variable de GTM del ID nunca devuelve vacío ni <code>undefined</code>. Si no hay ID, no se dispara el <code>purchase</code>.</span></li>
+<li><span>El ID no es estático ni se reutiliza (ID de carrito fijo, ID de producto, valor de prueba olvidado).</span></li>
+<li><span>Los envíos server-side llevan timestamp y llegan dentro de la ventana de 2 días.</span></li>
+<li><span>Cada envío server-side lleva al menos un identificador de usuario.</span></li>
+<li><span>Los reembolsos se envían con el nombre exacto <code>refund</code>.</span></li>
+<li><span>Hay una anotación en GA4 el 11/12/2026 para explicar una posible baja en la cantidad de compras.</span></li>
 </ul>
 
 <h2>🧪 Plan de pruebas</h2>
 <p>Conviene hacerlas en una propiedad de prueba, con IDs que empiecen con <code>TEST-DEDUP-</code> para filtrarlos después y un valor fijo fácil de reconocer. Los envíos server-side tienen que tener timestamp de hoy o de los 2 días anteriores.</p>
+
+<h3>1. Duplicado dentro de la web</h3>
+<p>Hacé una compra de prueba con <code>TEST-DEDUP-001</code> y valor 1000, y recargá la página de gracias.</p>
+<p><strong>Lo esperable:</strong> el evento <code>purchase</code> se cuenta 2 veces, pero queda 1 transacción con 1000 de ingresos.</p>
+
+<h3>2. Web + servidor con el mismo ID</h3>
+<p>Hacé una compra web con <code>TEST-DEDUP-002</code> y valor 1000, y mandá la misma compra por servidor con el mismo ID y un <code>client_id</code> o <code>user_id</code>.</p>
+<p><strong>Lo esperable:</strong> 1 transacción con 1000, no 2000.</p>
+
+<h3>3. Compra que solo llega por servidor o importación</h3>
+<p>Mandá solo por servidor o importación una compra <code>TEST-DEDUP-003</code> que el tag web nunca vio.</p>
+<p><strong>Lo esperable:</strong> aparece como transacción nueva en el canal <code>(unassigned imported)</code>.</p>
+
+<h3>4. Gana el primero</h3>
+<p>Hacé una compra web con <code>TEST-DEDUP-004</code> y valor 1000. Después mandá el mismo ID por servidor con valor 1200 y timestamp posterior.</p>
+<p><strong>Lo esperable:</strong> queda 1 transacción con 1000. La carga posterior no sobrescribe el valor.</p>
+
+<h3>5. Reembolsos parciales</h3>
+<p>Sobre <code>TEST-DEDUP-002</code>, mandá dos eventos <code>refund</code> de 200 y 300.</p>
+<p><strong>Lo esperable:</strong> se conservan los dos, porque <code>refund</code> con ese nombre exacto no se deduplica.</p>
+
+<h3>Dónde verificar</h3>
+<p>Esperá entre 24 y 48 horas y revisá:</p>
 <ul>
-<li><strong>Duplicado dentro de la web:</strong> compra de prueba con <code>TEST-DEDUP-001</code> y valor 1000, y recargar la página de gracias. Lo esperable: el evento <code>purchase</code> se cuenta 2 veces, pero queda 1 transacción con 1000 de ingresos.</li>
-<li><strong>Web + servidor con el mismo ID:</strong> compra web con <code>TEST-DEDUP-002</code> y valor 1000, y la misma compra por servidor con el mismo ID y un <code>client_id</code> o <code>user_id</code>. Lo esperable: 1 transacción con 1000, no 2000.</li>
-<li><strong>Compra que solo llega por servidor o importación:</strong> <code>TEST-DEDUP-003</code>, que el tag web nunca vio. Lo esperable: aparece como transacción nueva en el canal <code>(unassigned imported)</code>.</li>
-<li><strong>Gana el primero:</strong> compra web con <code>TEST-DEDUP-004</code> y valor 1000, y después el mismo ID por servidor con valor 1200 y timestamp posterior. Lo esperable: queda 1 transacción con 1000.</li>
-<li><strong>Reembolsos parciales:</strong> sobre <code>TEST-DEDUP-002</code>, dos eventos <code>refund</code> de 200 y 300. Lo esperable: se conservan los dos.</li>
+<li>Informes &gt; Monetización &gt; Transacciones, filtrando por ID de transacción.</li>
+<li>El informe de recorrido de compra.</li>
+<li>Una exploración con ID de transacción, Transacciones, Ingresos por compras y Recuento de eventos.</li>
+<li>Las alertas de diagnóstico de importación de datos.</li>
 </ul>
-<p>Para verificar, esperá 24 a 48 horas y revisá Informes &gt; Monetización &gt; Transacciones filtrando por ID de transacción, el informe de recorrido de compra, una exploración con ID de transacción, Transacciones, Ingresos por compras y Recuento de eventos, y las alertas de diagnóstico de importación de datos. Tiempo real y DebugView muestran los eventos crudos, duplicados incluidos: la deduplicación se ve en los informes procesados. Si usás la API Data o el MCP de GA4, la consulta es dimensión <code>transactionId</code>, métricas <code>transactions</code>, <code>purchaseRevenue</code> y <code>eventCount</code>, con filtro <code>transactionId</code> que empieza con <code>TEST-DEDUP</code>.</p>
+<p>Es probable que Tiempo real y DebugView muestren todos los eventos crudos, duplicados incluidos: la deduplicación se ve en los informes procesados.</p>
+<p>Si usás la API Data o el MCP de GA4, la consulta es: dimensión <code>transactionId</code>; métricas <code>transactions</code>, <code>purchaseRevenue</code> y <code>eventCount</code>; filtro <code>transactionId</code> que empieza con <code>TEST-DEDUP</code>.</p>
 
 <h2>❓ Preguntas abiertas</h2>
 <ul>
@@ -230,17 +278,18 @@
 <li>Tampoco aclara si cubre flujos de apps por la vía de importación: la nota de versión habla de tags o SDKs, pero la configuración del artículo de ayuda es solo para web.</li>
 </ul>
 
+<h2>En resumen</h2>
+<p>La deduplicación multifuente es la pieza que faltaba para combinar tag web y server-side sin inflar los números, y para sumar a GA4 las ventas que hoy se escapan.</p>
+<p>La condición es una sola: un <code>transaction_id</code> correcto, único y con el mismo formato en todas las vías. Si tenés un rato esta semana, revisá esa variable en GTM y dejá la anotación del 11/12 en cada propiedad.</p>
+
 <h2>📄 Fuentes</h2>
-<ul>
+<ul class="fuentes-lista">
 <li><a href="https://support.google.com/analytics/answer/12313109?hl=es-419">Minimiza los eventos clave duplicados con IDs de transacción</a> (Google Analytics)</li>
 <li><a href="https://support.google.com/analytics/answer/16391665">About improving measurement for purchase events (Beta)</a> (Google Analytics)</li>
 <li><a href="https://support.google.com/analytics/answer/9164320">What's new in Google Analytics</a> (Google Analytics)</li>
 <li><a href="https://ppc.land/google-analytics-drops-duplicate-purchases-across-tags-and-uploads/">Google Analytics drops duplicate purchases across tags and uploads</a> (PPC Land)</li>
 <li><a href="https://searchengineland.com/google-analytics-introduces-multi-source-event-deduplication-504254">Google Analytics introduces multi-source event deduplication</a> (Search Engine Land)</li>
 </ul>
-
-<h2>En resumen</h2>
-<p>La deduplicación multifuente es la pieza que faltaba para combinar tag web y server-side sin inflar los números, y para sumar a GA4 las ventas que hoy se escapan. La condición es una sola: un <code>transaction_id</code> correcto, único y con el mismo formato en todas las vías. Si tenés un rato esta semana, revisá esa variable en GTM y dejá la anotación del 11/12 en cada propiedad.</p>
 <p class="post-nota">Este resumen se arma cada semana con fuentes oficiales de Google y medios especializados. Los enlaces llevan a la fuente original.</p>
 <p><a href="/blog/">← Ver todas las ediciones</a></p>
 </article></div></section>
