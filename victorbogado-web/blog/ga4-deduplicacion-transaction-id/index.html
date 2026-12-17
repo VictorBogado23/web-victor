@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://elemental.victorbogado.cloud/7hykymxot.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','l=HQtFKi0mVF0%2BW0FaKDgtTgJSSkNITR0GSRkRDg0ECwobCBkJFkUaBBsaHA%3D%3D');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Tag Manager (GTM-5NWBD8WC) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5NWBD8WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager (GTM-5NWBD8WC) -->
+<title>GA4 deduplica compras por transaction_id entre fuentes: qué revisar</title>
+<meta name="description" content="Desde el 11/12/2026 GA4 cuenta una sola vez la compra que llega por el tag web y por el servidor o una importación. Reglas, casos de uso y checklist.">
+<link rel="canonical" href="https://victorbogado.cloud/blog/ga4-deduplicacion-transaction-id/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Victor Bogado">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Victor Bogado">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://victorbogado.cloud/blog/ga4-deduplicacion-transaction-id/">
+<meta property="og:title" content="GA4 deduplica compras por transaction_id entre fuentes: qué revisar">
+<meta property="og:description" content="Desde el 11/12/2026 GA4 cuenta una sola vez la compra que llega por el tag web y por el servidor o una importación. Reglas, casos de uso y checklist.">
+<meta property="og:image" content="https://victorbogado.cloud/blog/ga4-deduplicacion-transaction-id/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1628">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="alternate" type="application/feed+json" title="Blog de Victor Bogado" href="/blog/posts.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<script>try{var t=localStorage.getItem('vb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "GA4 deduplica compras por transaction_id entre fuentes: qué revisar",
+   "description": "Desde el 11/12/2026 GA4 cuenta una sola vez la compra que llega por el tag web y por el servidor o una importación. Reglas, casos de uso y checklist.",
+   "datePublished": "2026-12-17",
+   "dateModified": "2026-12-17",
+   "inLanguage": "es-AR",
+   "articleSection": "Analytics y GTM",
+   "mainEntityOfPage": "https://victorbogado.cloud/blog/ga4-deduplicacion-transaction-id/",
+   "url": "https://victorbogado.cloud/blog/ga4-deduplicacion-transaction-id/",
+   "image": "https://victorbogado.cloud/blog/ga4-deduplicacion-transaction-id/og.png",
+   "author": {
+    "@type": "Person",
+    "name": "Victor Bogado",
+    "url": "https://victorbogado.cloud/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Victor Bogado"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://victorbogado.cloud/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://victorbogado.cloud/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "GA4 deduplica compras por transaction_id entre fuentes: qué revisar",
+     "item": "https://victorbogado.cloud/blog/ga4-deduplicacion-transaction-id/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://elemental.victorbogado.cloud/ns.html?id=GTM-5J497QST" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Victor Bogado, inicio"><svg viewBox="0 0 120 120" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lg-nav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E4FD8"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#lg-nav)"/><text x="60" y="63" text-anchor="middle" dominant-baseline="central" font-family="Sora,Arial,sans-serif" font-weight="600" font-size="52" letter-spacing="-2" fill="#fff">VB</text></svg>
+      <span><span class="nm">Victor Bogado</span><span class="rl">TRACKING · GOOGLE ADS</span></span></a>
+    <div class="nav-links" id="navLinks"><a href="/gtm-server-side/">GTM Server-Side</a><a href="/stape/">Stape</a><a href="/api-conversiones-meta/">Meta CAPI</a><a href="/google-ads/">Google Ads</a><a href="/google-analytics-4/">GA4</a><a href="/blog/">Blog</a><a href="/contacto/" class="nav-cta">Contactar</a></div>
+    <div class="nav-tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<header class="page-hero post-hero">
+  <div class="wrap">
+    <div>
+      <p class="crumbs"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>Analytics y GTM</span></p>
+      <p class="eyebrow">Analytics y GTM · Novedades semanales</p>
+      <h1>GA4 deduplica compras por transaction_id entre fuentes: qué revisar</h1>
+      <p class="lead">Desde el 11/12/2026 GA4 cuenta una sola vez la compra que llega por el tag web y por el servidor o una importación. Reglas, casos de uso y checklist.</p>
+      <p class="post-meta"><time datetime="2026-12-17">17 de diciembre de 2026</time><span aria-hidden="true">·</span><span>9 min de lectura</span><span aria-hidden="true">·</span><span>Por Victor Bogado</span></p>
+    </div>
+  </div>
+</header>
+<section class="alt"><div class="wrap"><article class="prose post-body">
+<p>Desde el 11 de diciembre de 2026, una compra que llega a GA4 por dos vías distintas con el mismo <code>transaction_id</code> se cuenta una sola vez. Hasta ahora, GA4 solo deduplicaba las compras repetidas dentro del mismo flujo web. Con el cambio, también cruza las compras del tag web o del SDK con las que entran por importación de eventos, Measurement Protocol o la API Data Manager.</p>
+<p>Es una de las novedades más útiles del año para quienes trabajamos con server-side: abre la puerta a mandar la compra por el navegador y por el servidor a la vez sin inflar los números. Pero también puede bajar la cantidad de compras en cuentas donde el ID no está bien armado. Te cuento las reglas, los casos de uso y el checklist que estoy aplicando con cada cliente.</p>
+
+<h2>🧱 La base: cómo funciona el transaction_id</h2>
+<p>Estas reglas vienen del artículo de ayuda <a href="https://support.google.com/analytics/answer/12313109?hl=es-419">Minimiza los eventos clave duplicados con IDs de transacción</a>, y siguen vigentes:</p>
+<ul>
+<li>GA4 deduplica los eventos <code>purchase</code> que comparten <code>transaction_id</code>. El mismo ID no se debe usar para usuarios distintos.</li>
+<li>El ID va en cada evento de ecommerce: sirve para deduplicar y también para procesar bien los reembolsos.</li>
+<li>La deduplicación del tag funciona con flujos web, no con flujos de apps. En apps, el ID se envía por el SDK de Firebase.</li>
+<li>Tiene que ser único por pedido y dinámico, por ejemplo el número de pedido. Si un tag repite el mismo ID en pedidos distintos, GA4 cuenta muchas menos compras de las reales.</li>
+<li>Puede llevar letras, números, guiones o espacios, pero nada que identifique al cliente (mail, DNI, teléfono).</li>
+<li><strong>Nunca vacío:</strong> con <code>transaction_id=""</code>, GA4 deduplica todas las compras que tengan el ID vacío como si fueran una sola.</li>
+<li>No hay que tocar nada en GA4: se resuelve en el código del sitio o en GTM.</li>
+<li>Para verificar: disparar la compra, ver el código fuente de la página y confirmar que aparece el ID real y no la variable sin reemplazar.</li>
+</ul>
+<p>El ejemplo del artículo usa gtag.js con la variable del servidor que trae el número de pedido:</p>
+<pre><code>gtag('event', 'purchase', {
+  transaction_id: '&lt;%= orderId %&gt;',
+  value: 25.42,
+  currency: 'USD'
+});</code></pre>
+
+<h2>🚨 Qué cambió el 11/12: deduplicación multifuente</h2>
+<p>Ahora GA4 cruza por <code>transaction_id</code> las compras del tag web con las que llegan por otras vías. Estas son las reglas, según el artículo de ayuda <a href="https://support.google.com/analytics/answer/16391665">About improving measurement for purchase events</a>:</p>
+<table>
+<thead><tr><th>Regla</th><th>Detalle</th></tr></thead>
+<tbody>
+<tr><td>Cuál gana</td><td>Si dos eventos con el mismo nombre comparten ID, se queda el de timestamp más temprano.</td></tr>
+<tr><td>Sin sobrescritura</td><td>Una carga posterior no cambia el valor ni los items de una compra ya registrada.</td></tr>
+<tr><td>Ventana</td><td>Solo se procesan eventos con timestamp de hoy o de los 2 días calendario anteriores, en la zona horaria de la propiedad.</td></tr>
+<tr><td>Compras que el tag no vio</td><td>Se agregan y se atribuyen al canal <code>(unassigned imported)</code> en los informes de adquisición.</td></tr>
+<tr><td>Reembolsos</td><td>Los eventos llamados exactamente <code>refund</code> no se deduplican, así que entran varios reembolsos parciales. Con otro nombre se deduplican y se descartan los posteriores.</td></tr>
+<tr><td>Demoras</td><td>La importación tarda hasta 30 minutos, los informes hasta 24 horas y BigQuery hasta 3 días.</td></tr>
+<tr><td>Estado</td><td>La nota de versión dice "disponible", pero el artículo de ayuda todavía lo marca como beta.</td></tr>
+<tr><td>API Data Manager</td><td>Por ahora solo para cuentas en lista de acceso. Según la guía de la API, los datos web enviados por esta vía pasan 14 días de prueba antes de usarse en la puja.</td></tr>
+</tbody>
+</table>
+<div class="accion"><p><strong>Qué hacer:</strong> dejá una anotación en GA4 el 11/12/2026. Si en una cuenta se mandaba la misma compra por el tag y por el servidor, es probable que veas una baja en la cantidad de compras: no es que se vendió menos, es que GA4 dejó de contar doble.</p></div>
+
+<h2>📋 Requisitos</h2>
+<table>
+<thead><tr><th>Requisito</th><th>Detalle</th></tr></thead>
+<tbody>
+<tr><td>Propiedad</td><td>Al menos un flujo web y al menos un evento clave.</td></tr>
+<tr><td>Por cada compra importada</td><td><code>transaction_id</code> válido y único, y timestamp.</td></tr>
+<tr><td>Identificador de usuario</td><td>Al menos uno: <code>client_id</code>, GCLID, <code>user_id</code> o datos del usuario (mail, teléfono, o nombre, apellido, dirección, código postal y país juntos). Google recomienda mandar todos los que se pueda.</td></tr>
+<tr><td>Qué identificador priorizar</td><td>GCLID para la puja de Google Ads, mail hasheado para YouTube y video, <code>user_id</code> (con <code>client_id</code> como respaldo) para informes y audiencias de GA4.</td></tr>
+<tr><td>Consentimiento</td><td>Campos <code>ad_user_data</code> y <code>ad_personalization</code>.</td></tr>
+<tr><td>Permisos</td><td>Editor o superior en la propiedad.</td></tr>
+<tr><td>Límites de importación</td><td>1 GB por fuente y 120 cargas por propiedad por día.</td></tr>
+</tbody>
+</table>
+<p>Las fuentes de importación soportadas son BigQuery, Cloud Storage, MySQL, PostgreSQL, Redshift, S3, Google Sheets, HTTPS, Oracle, Snowflake, HubSpot, Salesforce y Zoho. Se configura en <strong>Administrar &gt; Recopilación y modificación de datos &gt; Importación de datos</strong>: creás una fuente de tipo Eventos &gt; Web y activás la opción de mejorar la medición de eventos de compra. El nombre del evento tiene que coincidir exactamente con el evento clave elegido; si no, la fila se saltea.</p>
+
+<h2>🛠️ Casos de uso</h2>
+<h3>Stape y un webhook del backend como respaldo</h3>
+<p>Si la página de gracias no carga, el usuario cierra antes o el pago se confirma después, el navegador nunca dispara el <code>purchase</code> y la venta se pierde. Ahora la compra puede salir por el navegador (navegador → sGTM → GA4) y también por un webhook de Shopify, WooCommerce, MercadoPago o GHL hacia el sGTM o por Measurement Protocol. Si los dos llevan el mismo <code>transaction_id</code> y el <code>client_id</code> guardado en el pedido, el webhook recupera las compras que el navegador perdió sin duplicar las que sí registró.</p>
+<h3>Compras que el tag no ve</h3>
+<p>Bloqueadores, rechazo de cookies o una página de gracias que no carga hacen que GA4 registre menos ventas que el ecommerce o la plataforma de pagos. Subiendo las compras desde el backend, la base de datos o una planilla con el mismo ID, se recuperan las ventas perdidas sin duplicar las que el tag sí vio.</p>
+<h3>Pagos confirmados por webhook</h3>
+<p>Con MercadoPago, Stripe u otras pasarelas, el usuario a veces paga y no vuelve al sitio, o vuelve dos veces. Si el webhook manda el <code>purchase</code> por Measurement Protocol con el ID del pedido, la venta confirmada se cuenta una vez, vuelva o no el usuario.</p>
+<h3>Ventas cerradas en el CRM</h3>
+<p>El lead llega por la web, pero la venta se cierra por WhatsApp, por teléfono o con un vendedor. Importando los eventos desde HubSpot, Salesforce, Zoho o GHL con el ID de venta y el <code>client_id</code>, el GCLID o el <code>user_id</code>, la venta offline aparece en GA4. Si nunca pasó por la web, va al canal <code>(unassigned imported)</code>.</p>
+<h3>Pedidos repetidos por recarga o doble clic</h3>
+<p>Si la página de gracias dispara el <code>purchase</code> varias veces, un ID único por pedido en el tag web hace que se cuente una sola compra, como ya pasaba antes del 11/12.</p>
+<h3>Reembolsos parciales</h3>
+<p>Si mandás cada reembolso como evento <code>refund</code> (ese nombre exacto) con el mismo ID, se registran todos los reembolsos parciales en lugar de perderse o pisarse.</p>
+
+<h2>✅ Beneficios y límites</h2>
+<ul>
+<li><strong>Ingresos más confiables:</strong> GA4 se acerca a lo que dice la plataforma de ventas, sin compras infladas ni ventas perdidas.</li>
+<li><strong>Server-side sin miedo a duplicar:</strong> se puede mandar la compra por el navegador y por el servidor a la vez, que es el setup más robusto.</li>
+<li><strong>Ventas fuera del navegador:</strong> entran a GA4 las ventas confirmadas por webhook, CRM o planilla.</li>
+<li><strong>Mejor señal para Google Ads:</strong> con GCLID en las compras importadas, Ads recibe conversiones que antes se perdían.</li>
+<li><strong>Reportes más defendibles con clientes:</strong> menos diferencias entre GA4, el ecommerce y el CRM, y menos tiempo explicando por qué los números no coinciden.</li>
+</ul>
+<p><strong>Límites a tener en cuenta:</strong> las ventas importadas que nunca pasaron por la web no se atribuyen a un canal online, sino a <code>(unassigned imported)</code>. Y la ventana de 2 días obliga a sincronizar seguido: un CRM que cierra ventas semanas después del clic no entra por esta vía.</p>
+
+<h2>☑️ Checklist por cliente</h2>
+<ul>
+<li>El tag web y el servidor (sGTM/Stape, GHL, Measurement Protocol) mandan el mismo ID con el mismo formato exacto, sin prefijos ni espacios distintos.</li>
+<li>La variable de GTM del ID nunca devuelve vacío ni <code>undefined</code>. Si no hay ID, no se dispara el <code>purchase</code>.</li>
+<li>El ID no es estático ni se reutiliza (ID de carrito fijo, ID de producto, valor de prueba olvidado).</li>
+<li>Los envíos server-side llevan timestamp y llegan dentro de la ventana de 2 días.</li>
+<li>Cada envío server-side lleva al menos un identificador de usuario.</li>
+<li>Los reembolsos se envían con el nombre exacto <code>refund</code>.</li>
+<li>Hay una anotación en GA4 el 11/12/2026 para explicar una posible baja en la cantidad de compras.</li>
+</ul>
+
+<h2>🧪 Plan de pruebas</h2>
+<p>Conviene hacerlas en una propiedad de prueba, con IDs que empiecen con <code>TEST-DEDUP-</code> para filtrarlos después y un valor fijo fácil de reconocer. Los envíos server-side tienen que tener timestamp de hoy o de los 2 días anteriores.</p>
+<ul>
+<li><strong>Duplicado dentro de la web:</strong> compra de prueba con <code>TEST-DEDUP-001</code> y valor 1000, y recargar la página de gracias. Lo esperable: el evento <code>purchase</code> se cuenta 2 veces, pero queda 1 transacción con 1000 de ingresos.</li>
+<li><strong>Web + servidor con el mismo ID:</strong> compra web con <code>TEST-DEDUP-002</code> y valor 1000, y la misma compra por servidor con el mismo ID y un <code>client_id</code> o <code>user_id</code>. Lo esperable: 1 transacción con 1000, no 2000.</li>
+<li><strong>Compra que solo llega por servidor o importación:</strong> <code>TEST-DEDUP-003</code>, que el tag web nunca vio. Lo esperable: aparece como transacción nueva en el canal <code>(unassigned imported)</code>.</li>
+<li><strong>Gana el primero:</strong> compra web con <code>TEST-DEDUP-004</code> y valor 1000, y después el mismo ID por servidor con valor 1200 y timestamp posterior. Lo esperable: queda 1 transacción con 1000.</li>
+<li><strong>Reembolsos parciales:</strong> sobre <code>TEST-DEDUP-002</code>, dos eventos <code>refund</code> de 200 y 300. Lo esperable: se conservan los dos.</li>
+</ul>
+<p>Para verificar, esperá 24 a 48 horas y revisá Informes &gt; Monetización &gt; Transacciones filtrando por ID de transacción, el informe de recorrido de compra, una exploración con ID de transacción, Transacciones, Ingresos por compras y Recuento de eventos, y las alertas de diagnóstico de importación de datos. Tiempo real y DebugView muestran los eventos crudos, duplicados incluidos: la deduplicación se ve en los informes procesados. Si usás la API Data o el MCP de GA4, la consulta es dimensión <code>transactionId</code>, métricas <code>transactions</code>, <code>purchaseRevenue</code> y <code>eventCount</code>, con filtro <code>transactionId</code> que empieza con <code>TEST-DEDUP</code>.</p>
+
+<h2>❓ Preguntas abiertas</h2>
+<ul>
+<li>Google no aclara si la deduplicación se aplica a datos anteriores al 11/12.</li>
+<li>Tampoco aclara si cubre flujos de apps por la vía de importación: la nota de versión habla de tags o SDKs, pero la configuración del artículo de ayuda es solo para web.</li>
+</ul>
+
+<h2>📄 Fuentes</h2>
+<ul>
+<li><a href="https://support.google.com/analytics/answer/12313109?hl=es-419">Minimiza los eventos clave duplicados con IDs de transacción</a> (Google Analytics)</li>
+<li><a href="https://support.google.com/analytics/answer/16391665">About improving measurement for purchase events (Beta)</a> (Google Analytics)</li>
+<li><a href="https://support.google.com/analytics/answer/9164320">What's new in Google Analytics</a> (Google Analytics)</li>
+<li><a href="https://ppc.land/google-analytics-drops-duplicate-purchases-across-tags-and-uploads/">Google Analytics drops duplicate purchases across tags and uploads</a> (PPC Land)</li>
+<li><a href="https://searchengineland.com/google-analytics-introduces-multi-source-event-deduplication-504254">Google Analytics introduces multi-source event deduplication</a> (Search Engine Land)</li>
+</ul>
+
+<h2>En resumen</h2>
+<p>La deduplicación multifuente es la pieza que faltaba para combinar tag web y server-side sin inflar los números, y para sumar a GA4 las ventas que hoy se escapan. La condición es una sola: un <code>transaction_id</code> correcto, único y con el mismo formato en todas las vías. Si tenés un rato esta semana, revisá esa variable en GTM y dejá la anotación del 11/12 en cada propiedad.</p>
+<p class="post-nota">Este resumen se arma cada semana con fuentes oficiales de Google y medios especializados. Los enlaces llevan a la fuente original.</p>
+<p><a href="/blog/">← Ver todas las ediciones</a></p>
+</article></div></section>
+<section><div class="wrap"><p class="eyebrow">Ediciones anteriores</p><h2 class="title">Seguí leyendo</h2><div class="related"><a href="/blog/google-ads-2026-12-16/"><b>Novedades de Google Ads: AI Max más auditable y guía de Smart Bidding</b><span>Google Ads · 16 dic 2026</span></a><a href="/blog/analytics-2026-12-11/"><b>Novedades de Analytics y GTM: IA en GA4 y geo en GTM</b><span>Analytics y GTM · 11 dic 2026</span></a><a href="/blog/google-ads-ip-analytics-eee-2027/"><b>Google Ads usará las IP de Analytics en la UE desde febrero de 2027</b><span>Google Ads · 9 dic 2026</span></a></div></div></section>
+<section class="alt"><div class="wrap blog-cta">
+  <div><p class="eyebrow">¿Tu medición está al día?</p>
+  <h2 class="title">Revisemos tu cuenta y tu tracking</h2>
+  <p class="lead">Si alguna de estas novedades te afecta y no sabés por dónde empezar, contame qué usás y lo vemos.</p></div>
+  <div class="cta-row"><a href="/contacto/" class="btn primary">Contactar <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/"><svg viewBox="0 0 120 120" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lg-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E4FD8"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#lg-foot)"/><text x="60" y="63" text-anchor="middle" dominant-baseline="central" font-family="Sora,Arial,sans-serif" font-weight="600" font-size="52" letter-spacing="-2" fill="#fff">VB</text></svg><span><span class="nm">Victor Bogado</span><span class="rl">TRACKING · GOOGLE ADS</span></span></a>
+        <p>Consultor de medición y Google Ads. Implemento tracking server-side con Stape para que tus campañas optimicen con datos completos.</p>
+      </div>
+      <div><h2>Servicios</h2><ul><li><a href="/gtm-server-side/">GTM Server-Side</a></li><li><a href="/stape/">Implementación de Stape</a></li><li><a href="/api-conversiones-meta/">API de Conversiones de Meta</a></li><li><a href="/conversiones-mejoradas/">Conversiones mejoradas</a></li><li><a href="/google-tag-manager/">Google Tag Manager</a></li><li><a href="/google-analytics-4/">Google Analytics 4</a></li><li><a href="/google-ads/">Google Ads</a></li></ul></div>
+      <div><h2>Contacto</h2><ul>
+        <li><a href="/contacto/">Formulario de contacto</a></li>
+        <li><a href="/blog/">Blog: novedades semanales</a></li>
+        <li><span style="font-family:var(--font-mono);font-size:13.5px;color:var(--muted)">contacto@victorbogado.cloud</span></li>
+      </ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Victor Bogado</span><span>GTM Server-Side · Stape · Google Ads · GA4</span></div>
+  </div>
+</footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 [
  {
+  "slug": "ga4-deduplicacion-transaction-id",
+  "titulo": "GA4 deduplica compras por transaction_id entre fuentes: qué revisar",
+  "descripcion": "Desde el 11/12/2026 GA4 cuenta una sola vez la compra que llega por el tag web y por el servidor o una importación. Reglas, casos de uso y checklist.",
+  "categoria": "Analytics y GTM",
+  "fecha": "2026-12-17",
+  "minutos": 9
+ },
+ {
   "slug": "google-ads-2026-12-16",
   "titulo": "Novedades de Google Ads: AI Max más auditable y guía de Smart Bidding",
   "descripcion": "AI Max suma filtros y desglose por feature de IA en Search Insights, Google publica una guía de Smart Bidding y PMax deja atrás el viejo período de aprendizaje.",
