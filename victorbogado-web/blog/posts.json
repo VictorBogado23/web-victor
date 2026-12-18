@@ -1,5 +1,13 @@
 [
  {
+  "slug": "analytics-2026-12-18",
+  "titulo": "Novedades de Analytics y GTM: IA generativa en GA4 y el upgrade de 2027",
+  "descripcion": "GA4 estrena el reporte de IA generativa con datos de Search Console: clics y CTR de AI Overviews y AI Mode. Y el upgrade de GTM que llega en enero 2027.",
+  "categoria": "Analytics y GTM",
+  "fecha": "2026-12-18",
+  "minutos": 5
+ },
+ {
   "slug": "ga4-deduplicacion-transaction-id",
   "titulo": "GA4 deduplica compras por transaction_id entre fuentes: qué revisar",
   "descripcion": "Desde el 11/12/2026 GA4 cuenta una sola vez la compra que llega por el tag web y por el servidor o una importación. Reglas, casos de uso y checklist.",
