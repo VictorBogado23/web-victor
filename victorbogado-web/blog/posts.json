@@ -1,5 +1,13 @@
 [
  {
+  "slug": "google-ads-2026-12-23",
+  "titulo": "Novedades de Google Ads: Performance Max y cambios en titulares",
+  "descripcion": "Google pasa las campañas Smart a Performance Max, permite que callouts y dominios sean titulares y suma controles sobre los assets generados por IA.",
+  "categoria": "Google Ads",
+  "fecha": "2026-12-23",
+  "minutos": 6
+ },
+ {
   "slug": "analytics-2026-12-18",
   "titulo": "Novedades de Analytics y GTM: IA generativa en GA4 y el upgrade de 2027",
   "descripcion": "GA4 estrena el reporte de IA generativa con datos de Search Console: clics y CTR de AI Overviews y AI Mode. Y el upgrade de GTM que llega en enero 2027.",
