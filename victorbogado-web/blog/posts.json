@@ -1,5 +1,13 @@
 [
  {
+  "slug": "analytics-2026-12-25",
+  "titulo": "Novedades de Analytics y GTM: deduplicación en GA4 y el deadline de enero",
+  "descripcion": "Semana tranquila por las fiestas: GA4 estrena deduplicación multi-fuente y métricas de IA, GTM suma variables geográficas y se viene el deadline de enero.",
+  "categoria": "Analytics y GTM",
+  "fecha": "2026-12-25",
+  "minutos": 4
+ },
+ {
   "slug": "google-ads-2026-12-23",
   "titulo": "Novedades de Google Ads: Performance Max y cambios en titulares",
   "descripcion": "Google pasa las campañas Smart a Performance Max, permite que callouts y dominios sean titulares y suma controles sobre los assets generados por IA.",
