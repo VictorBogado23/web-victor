@@ -1,5 +1,13 @@
 [
  {
+  "slug": "google-ads-2026-12-30",
+  "titulo": "Novedades de Google Ads: AI Mode local y conversiones offline",
+  "descripcion": "Semana tranquila de fin de año con dos señales claras: AI Mode testea ubicacion local y Google alerta por IPs mal cargadas en conversiones offline.",
+  "categoria": "Google Ads",
+  "fecha": "2026-12-30",
+  "minutos": 4
+ },
+ {
   "slug": "analytics-2026-12-25",
   "titulo": "Novedades de Analytics y GTM: deduplicación en GA4 y el deadline de enero",
   "descripcion": "Semana tranquila por las fiestas: GA4 estrena deduplicación multi-fuente y métricas de IA, GTM suma variables geográficas y se viene el deadline de enero.",
