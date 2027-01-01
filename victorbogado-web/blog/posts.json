@@ -1,5 +1,13 @@
 [
  {
+  "slug": "analytics-2027-01-01",
+  "titulo": "Novedades de Analytics y GTM: unificación de tags y timeouts en sGTM",
+  "descripcion": "Arranca 2027 con calma: Google en pausa por las fiestas y Stape activo. Repaso la unificación del Google tag con GTM, los timeouts en sGTM y el consentimiento.",
+  "categoria": "Analytics y GTM",
+  "fecha": "2027-01-01",
+  "minutos": 5
+ },
+ {
   "slug": "google-ads-2026-12-30",
   "titulo": "Novedades de Google Ads: AI Mode local y conversiones offline",
   "descripcion": "Semana tranquila de fin de año con dos señales claras: AI Mode testea ubicacion local y Google alerta por IPs mal cargadas en conversiones offline.",
